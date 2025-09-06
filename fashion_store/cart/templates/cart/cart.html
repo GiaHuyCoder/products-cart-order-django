@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  </head>
+  <body>
+    <h2>Giỏ hàng của bạn</h2>
+    <table>
+      <tr>
+        <th>Sản phẩm</th>
+        <th>Số lượng</th>
+        <th>Giá</th>
+        <th>Thành tiền</th>
+        <th></th>
+      </tr>
+      {% for item in items %}
+      <tr>
+        <td>{{ item.product.name }}</td>
+        <td>
+          <form action="{% url 'update_quantity' item.id %}" method="post">
+            {% csrf_token %}
+            <input
+              type="number"
+              name="quantity"
+              value="{{ item.quantity }}"
+              min="1"
+              style="width: 50px"
+            />
+            <button type="submit" class="btn">Cập nhật</button>
+          </form>
+        </td>
+        <td>{{ item.product.price }}</td>
+        <td>{{ item.total_price }}</td>
+        <td>
+          <a href="{% url 'remove_from_cart' item.id %}" class="btn">Xóa</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="5">Giỏ hàng trống</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <h3>Tổng cộng: {{ total }}</h3>
+    <a href="#" class="btn">Thanh toán</a>
+  </body>
+</html>

@@ -1,0 +1,111 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background: #fff;
+  color: #111;
+  line-height: 1.6;
+}
+
+/* Container */
+.container {
+  width: 80%;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+/* Title */
+h1, h2 {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* Order Form */
+.order-form {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 25px;
+  border: 2px solid #000;
+  border-radius: 10px;
+  background: #fafafa;
+}
+
+.order-form label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.order-form input, 
+.order-form textarea, 
+.order-form select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 18px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.order-form input:focus, 
+.order-form textarea:focus {
+  border-color: #ff0000;
+  outline: none;
+}
+
+/* Submit button */
+.order-form button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background: #ff0000;
+  color: #fff;
+  border: none;
+  font-weight: bold;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: 0.3s ease;
+}
+
+.order-form button:hover {
+  background: #cc0000;
+}
+
+/* Order List Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 40px;
+}
+
+table th, table td {
+  border: 1px solid #ddd;
+  padding: 14px;
+  text-align: center;
+}
+
+table th {
+  background: #000;
+  color: #fff;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+
+table tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+.status {
+  font-weight: bold;
+  color: #ff0000;
+}

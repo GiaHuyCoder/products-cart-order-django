@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Product List</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  </head>
+
+  <body>
+    <h2>Product List</h2>
+    <a href="{% url 'add_product' %}">Add Product</a>
+
+    <table class="container">
+      <tr>
+        <th>Name</th>
+        <th>Material</th>
+        <th>Price</th>
+        <th>Size</th>
+        <th>Category</th>
+        <th>Image</th>
+      </tr>
+      {% for product in products%}
+      <tr>
+        <td>{{product.name}}</td>
+        <td>{{product.material}}</td>
+        <td>{{product.price}}</td>
+        <td>{{product.size}}</td>
+        <td>{{product.category.name}}</td>
+        <td>
+          {% if product.image %}:
+          <img src="{{ product.image.url}}" width="100" />
+          {% else %} No Image {% endif %}
+        </td>
+
+        <td>
+          <a href="{% url 'edit_product' product.id %}">Sửa</a> |
+          <a href="{% url 'delete_product' product.id %}">Xóa</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="7">Chưa có sản phẩm nào</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </body>
+</html>

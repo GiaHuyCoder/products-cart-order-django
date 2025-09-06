@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Order Success</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  </head>
+  <body>
+    <div class="order-container">
+      <h1>✅ Cảm ơn bạn đã đặt hàng!</h1>
+      <p>Mã đơn hàng: {{ order.id }}</p>
+      <p>Tổng tiền: ${{ order.total_price }}</p>
+
+      <h2>Sản phẩm đã mua:</h2>
+      <ul>
+        {% for item in order.items.all %}
+        <li>
+          {{ item.product.name }} x {{ item.quantity }} = ${{
+          item.price|floatformat:2 }}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </body>
+</html>
